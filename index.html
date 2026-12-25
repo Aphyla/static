@@ -3,153 +3,317 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aphyla - Smart Contract Audits & Blockchain Outsourcing</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aphyla: smart contract engineering</title>
+  <meta name="description" content="Aphyla is a Swiss engineering company. We design, build and review smart contracts and decentralised systems." />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#121314" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)" />
+  <link rel="canonical" href="https://aphyla.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aphyla.com/" />
+  <meta property="og:title" content="Aphyla" />
+  <meta property="og:description" content="Engineering for smart contracts and decentralised systems." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="/assets/favicon/favicon-96x96.png" sizes="96x96" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg" />
   <link rel="shortcut icon" href="/assets/favicon/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png" />
   <link rel="manifest" href="/assets/favicon/site.webmanifest" />
-  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body {
-      font-family: "Inter", sans-serif;
+    /* Dark is the default. Visitors whose device is set to light get the light colours. */
+    :root {
+      color-scheme: dark light;
+      --bg: #121314;
+      --panel: #1a1c1d;
+      --ink: #edece8;
+      --mute: #a9adaf;
+      --line: #2e3234;
+      --top: #33383b;
+      --lft: #212426;
+      --rgt: #17191a;
+      --edge: #596166;
+      --acc: #9ccbdf;
+      --accl: #5f93a8;
+      --accr: #3f6b7d;
+      --accink: #0e1a1f;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f6f4;
+        --panel: #ebecea;
+        --ink: #17191a;
+        --mute: #51575a;
+        --line: #d3d6d5;
+        --top: #ffffff;
+        --lft: #e2e5e5;
+        --rgt: #c9cfd0;
+        --edge: #8b9498;
+        --acc: #246f8c;
+        --accl: #1b5970;
+        --accr: #134556;
+        --accink: #ffffff;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 "Geist", "Helvetica Neue", Arial, sans-serif; }
+    h1, h2, h3, p, ol { margin: 0; padding: 0; }
+    h1, h2, h3 { font-weight: 500; }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    .wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
+
+    /* The top bar stays in place while the page scrolls */
+    header { position: sticky; top: 0; z-index: 1; background: var(--bg); border-bottom: 1px solid var(--line); }
+    header .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 24px; padding-block: 8px; }
+    header a { padding-block: 12px; line-height: 1.4; text-decoration: none; }
+    .brand { font-size: 23px; font-weight: 500; letter-spacing: -0.035em; }
+    .brand svg { height: 0.71em; width: 0.79em; margin-right: 0.035em; }
+    nav { display: flex; gap: 26px; font-size: 16px; }
+    nav a:hover, footer a:hover { color: var(--acc); }
+    @media (max-width: 480px) {
+      header .wrap { column-gap: 12px; }
+      nav { gap: 14px; font-size: 15px; }
+    }
+    @media (max-width: 385px) {
+      header .wrap { gap: 0 8px; }
+      .brand { font-size: clamp(19px, 5.9vw, 21px); }
+      nav { gap: clamp(7px, 2.6vw, 10px); font-size: clamp(12.5px, 3.9vw, 14px); }
+    }
+
+    .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 44px 56px; padding-block: clamp(28px, 4vw, 48px) clamp(48px, 6vw, 80px); }
+    .hero-text { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 26px; }
+    h1 { font-size: clamp(36px, 4.5vw, 58px); line-height: 1.05; letter-spacing: -0.04em; }
+    .hero-text p { max-width: 460px; font-size: 19px; line-height: 1.55; color: var(--mute); text-wrap: pretty; }
+    .button { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 6px; background: var(--acc); color: var(--accink); font-weight: 500; text-decoration: none; }
+    .button:hover { opacity: 0.88; }
+    .hero-art { flex: 1.25 1 340px; min-width: 0; width: 100%; height: auto; }
+
+    h2 { font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; letter-spacing: -0.03em; }
+    section, footer { scroll-margin-top: 72px; }
+    .services { display: flex; flex-wrap: wrap; gap: 32px 56px; padding-block: clamp(48px, 6vw, 88px); }
+    .services h2 { flex: 1 1 260px; }
+    .rows { flex: 2.4 1 340px; min-width: 0; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 28px 0 34px; border-top: 1px solid var(--line); }
+    .row > :first-child { flex: 1 1 200px; }
+    .row > :last-child { flex: 2 1 300px; }
+    .row h3 { font-size: 26px; line-height: 1.25; letter-spacing: -0.02em; }
+    .row p, .steps p, .lead { color: var(--mute); }
+    .row .tools { color: var(--ink); }
+
+    .approach { padding-block: clamp(48px, 6vw, 88px) clamp(56px, 7vw, 104px); }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 48px 40px; margin-top: clamp(36px, 4vw, 56px); list-style: none; }
+    .step { display: block; height: 130px; width: auto; margin-bottom: 26px; }
+    .steps h3 { font-size: 22px; line-height: 1.3; letter-spacing: -0.015em; margin-bottom: 12px; }
+    .steps p { max-width: 320px; }
+
+    footer { background: var(--panel); }
+    .contact { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 32px 56px; padding-block: clamp(56px, 7vw, 104px); }
+    .contact > :first-child { flex: 1 1 340px; min-width: 0; }
+    .lead { margin-top: 14px; font-size: 18px; }
+    .links { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+    .links a { text-decoration-thickness: 1px; text-underline-offset: 6px; padding-block: 6px; font-size: 18px; }
+    .links .email { color: var(--acc); font-size: clamp(24px, 2.8vw, 34px); line-height: 1.3; font-weight: 500; letter-spacing: -0.025em; }
+    .legal { border-top: 1px solid var(--line); padding-block: 24px 36px; font-size: 15px; color: var(--mute); }
+
+    /* Block drawings */
+    .blocks path { stroke: var(--edge); stroke-linejoin: round; }
+    .t { fill: var(--top); } .l { fill: var(--lft); } .r { fill: var(--rgt); }
+    .blocks .s { fill: none; stroke-opacity: 0.45; }
+    .a .t { fill: var(--acc); } .a .l { fill: var(--accl); } .a .r { fill: var(--accr); }
+    .blocks .g path { fill: none; stroke: var(--mute); stroke-dasharray: 3 3; }
+
+    /* The light moves to a new block every 5 seconds: 6 blocks, 30 seconds a round */
+    .lit { opacity: 0; animation: lit 30s ease-in-out infinite; }
+    .lit-0 { opacity: 1; animation-delay: -1.6s; }
+    .lit-1 { animation-delay: 3.4s; }
+    .lit-2 { animation-delay: 8.4s; }
+    .lit-3 { animation-delay: 13.4s; }
+    .lit-4 { animation-delay: 18.4s; }
+    .lit-5 { animation-delay: 23.4s; }
+    @keyframes lit {
+      0% { opacity: 0; }
+      5.33%, 16.67% { opacity: 1; }
+      22%, 100% { opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .lit { animation: none; }
     }
   </style>
 </head>
 
-<body class="bg-gray-900 text-gray-200">
-  <!-- Header & Hero Section -->
-  <header class="bg-gray-800 shadow-lg sticky top-0 z-50">
-    <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
-      <a href="#" class="flex items-center space-x-2">
-        <img src="./assets/logo.png" alt="Aphyla Logo" class="h-10" />
-        <span
-          class="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-600">Aphyla</span>
-      </a>
-      <div class="hidden md:flex space-x-6">
-        <a href="#services" class="text-gray-300 hover:text-white transition-colors duration-300">Services</a>
-        <a href="#contact" class="text-gray-300 hover:text-white transition-colors duration-300">Contact</a>
-      </div>
-    </nav>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Aphyla"><svg viewBox="3 6 58 52" aria-hidden="true"><path fill="currentColor" d="M26 6h12l23 52H49L32 19 15 58H3z"/><path fill="var(--acc)" d="M26 46h12v12H26z"/></svg>phyla</a>
+      <nav aria-label="Main">
+        <a href="#services">What we do</a>
+        <a href="#approach">How we work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <section class="min-h-screen flex items-center justify-center text-center p-6 bg-gray-950">
-      <div class="max-w-4xl space-y-8">
-        <h1 class="text-5xl md:text-7xl font-extrabold leading-tight text-white animate-fade-in">
-          Securing the Future of Blockchain
-        </h1>
-        <p class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto animate-fade-in-up">
-          Aphyla provides unparalleled expertise in smart contract audits and bespoke blockchain development to fortify
-          your projects against risk.
-        </p>
-        <div class="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4 pt-6">
-          <a href="#contact"
-            class="px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold rounded-full shadow-lg hover:from-blue-600 hover:to-purple-700 transition-transform transform hover:scale-105 duration-300">
-            Get a Quote
-          </a>
-          <a href="#services"
-            class="px-8 py-3 bg-transparent text-gray-200 font-semibold rounded-full border border-gray-600 hover:bg-gray-800 transition-colors duration-300">
-            Learn More
-          </a>
+    <section class="wrap hero">
+      <div class="hero-text">
+        <h1>Engineering for smart contracts and decentralised systems</h1>
+        <p>Aphyla is a Swiss engineering company. We design, build and review on-chain software for teams that need it to hold up.</p>
+        <a class="button" href="#contact">Get in touch</a>
+      </div>
+<svg class="blocks hero-art" viewBox="-212 -218 424 458" aria-hidden="true">
+<path class="l" d="M-30,-199 0,-182 0,34 -30,17z"/><path class="r" d="M0,-182 30,-199 30,17 0,34z"/><path class="t" d="M0,-216 30,-199 0,-182 -30,-199z"/><path class="s" d="M-30,-7 0,10 30,-7M-30,-31 0,-14 30,-31M-30,-55 0,-38 30,-55M-30,-79 0,-62 30,-79M-30,-103 0,-86 30,-103M-30,-127 0,-110 30,-127M-30,-151 0,-134 30,-151M-30,-175 0,-158 30,-175"/>
+<path class="l" d="M-60,-134 -30,-117 -30,51 -60,34z"/><path class="r" d="M-30,-117 0,-134 0,34 -30,51z"/><path class="t" d="M-30,-151 0,-134 -30,-117 -60,-134z"/><path class="s" d="M-60,10 -30,27 0,10M-60,-14 -30,3 0,-14M-60,-38 -30,-21 0,-38M-60,-62 -30,-45 0,-62M-60,-86 -30,-69 0,-86M-60,-110 -30,-93 0,-110"/>
+<path class="l" d="M0,-134 30,-117 30,51 0,34z"/><path class="r" d="M30,-117 60,-134 60,34 30,51z"/><path class="t" d="M30,-151 60,-134 30,-117 0,-134z"/><path class="s" d="M0,10 30,27 60,10M0,-14 30,3 60,-14M0,-38 30,-21 60,-38M0,-62 30,-45 60,-62M0,-86 30,-69 60,-86M0,-110 30,-93 60,-110"/>
+<path class="l" d="M-90,-141 -60,-124 -60,68 -90,51z"/><path class="r" d="M-60,-124 -30,-141 -30,51 -60,68z"/><path class="t" d="M-60,-158 -30,-141 -60,-124 -90,-141z"/><path class="s" d="M-90,27 -60,44 -30,27M-90,3 -60,20 -30,3M-90,-21 -60,-4 -30,-21M-90,-45 -60,-28 -30,-45M-90,-69 -60,-52 -30,-69M-90,-93 -60,-76 -30,-93M-90,-117 -60,-100 -30,-117"/>
+<path class="l" d="M-30,-141 0,-124 0,68 -30,51z"/><path class="r" d="M0,-124 30,-141 30,51 0,68z"/><path class="t" d="M0,-158 30,-141 0,-124 -30,-141z"/><path class="s" d="M-30,27 0,44 30,27M-30,3 0,20 30,3M-30,-21 0,-4 30,-21M-30,-45 0,-28 30,-45M-30,-69 0,-52 30,-69M-30,-93 0,-76 30,-93M-30,-117 0,-100 30,-117"/>
+<path class="l" d="M30,-141 60,-124 60,68 30,51z"/><path class="r" d="M60,-124 90,-141 90,51 60,68z"/><path class="t" d="M60,-158 90,-141 60,-124 30,-141z"/><path class="s" d="M30,27 60,44 90,27M30,3 60,20 90,3M30,-21 60,-4 90,-21M30,-45 60,-28 90,-45M30,-69 60,-52 90,-69M30,-93 60,-76 90,-93M30,-117 60,-100 90,-117"/>
+<path class="l" d="M-120,-52 -90,-35 -90,85 -120,68z"/><path class="r" d="M-90,-35 -60,-52 -60,68 -90,85z"/><path class="t" d="M-90,-69 -60,-52 -90,-35 -120,-52z"/><path class="s" d="M-120,44 -90,61 -60,44M-120,20 -90,37 -60,20M-120,-4 -90,13 -60,-4M-120,-28 -90,-11 -60,-28"/>
+<path class="l" d="M-60,-52 -30,-35 -30,85 -60,68z"/><path class="r" d="M-30,-35 0,-52 0,68 -30,85z"/><path class="t" d="M-30,-69 0,-52 -30,-35 -60,-52z"/><path class="s" d="M-60,44 -30,61 0,44M-60,20 -30,37 0,20M-60,-4 -30,13 0,-4M-60,-28 -30,-11 0,-28"/>
+<path class="l" d="M0,-52 30,-35 30,85 0,68z"/><path class="r" d="M30,-35 60,-52 60,68 30,85z"/><path class="t" d="M30,-69 60,-52 30,-35 0,-52z"/><path class="s" d="M0,44 30,61 60,44M0,20 30,37 60,20M0,-4 30,13 60,-4M0,-28 30,-11 60,-28"/>
+<path class="l" d="M60,-28 90,-11 90,85 60,68z"/><path class="r" d="M90,-11 120,-28 120,68 90,85z"/><path class="t" d="M90,-45 120,-28 90,-11 60,-28z"/><path class="s" d="M60,44 90,61 120,44M60,20 90,37 120,20M60,-4 90,13 120,-4"/>
+<path class="l" d="M-150,-11 -120,6 -120,102 -150,85z"/><path class="r" d="M-120,6 -90,-11 -90,85 -120,102z"/><path class="t" d="M-120,-28 -90,-11 -120,6 -150,-11z"/><path class="s" d="M-150,61 -120,78 -90,61M-150,37 -120,54 -90,37M-150,13 -120,30 -90,13"/>
+<path class="l" d="M-90,-59 -60,-42 -60,102 -90,85z"/><path class="r" d="M-60,-42 -30,-59 -30,85 -60,102z"/><path class="t" d="M-60,-76 -30,-59 -60,-42 -90,-59z"/><path class="s" d="M-90,61 -60,78 -30,61M-90,37 -60,54 -30,37M-90,13 -60,30 -30,13M-90,-11 -60,6 -30,-11M-90,-35 -60,-18 -30,-35"/>
+<g class="a lit lit-2"><path class="l" d="M-90,-59 -60,-42 -60,102 -90,85z"/><path class="r" d="M-60,-42 -30,-59 -30,85 -60,102z"/><path class="t" d="M-60,-76 -30,-59 -60,-42 -90,-59z"/></g>
+<path class="l" d="M-30,-59 0,-42 0,102 -30,85z"/><path class="r" d="M0,-42 30,-59 30,85 0,102z"/><path class="t" d="M0,-76 30,-59 0,-42 -30,-59z"/><path class="s" d="M-30,61 0,78 30,61M-30,37 0,54 30,37M-30,13 0,30 30,13M-30,-11 0,6 30,-11M-30,-35 0,-18 30,-35"/>
+<g class="a lit lit-3"><path class="l" d="M-30,-59 0,-42 0,102 -30,85z"/><path class="r" d="M0,-42 30,-59 30,85 0,102z"/><path class="t" d="M0,-76 30,-59 0,-42 -30,-59z"/></g>
+<path class="l" d="M30,-59 60,-42 60,102 30,85z"/><path class="r" d="M60,-42 90,-59 90,85 60,102z"/><path class="t" d="M60,-76 90,-59 60,-42 30,-59z"/><path class="s" d="M30,61 60,78 90,61M30,37 60,54 90,37M30,13 60,30 90,13M30,-11 60,6 90,-11M30,-35 60,-18 90,-35"/>
+<g class="a lit lit-4"><path class="l" d="M30,-59 60,-42 60,102 30,85z"/><path class="r" d="M60,-42 90,-59 90,85 60,102z"/><path class="t" d="M60,-76 90,-59 60,-42 30,-59z"/></g>
+<path class="l" d="M90,-35 120,-18 120,102 90,85z"/><path class="r" d="M120,-18 150,-35 150,85 120,102z"/><path class="t" d="M120,-52 150,-35 120,-18 90,-35z"/><path class="s" d="M90,61 120,78 150,61M90,37 120,54 150,37M90,13 120,30 150,13M90,-11 120,6 150,-11"/>
+<path class="l" d="M-180,54 -150,71 -150,119 -180,102z"/><path class="r" d="M-150,71 -120,54 -120,102 -150,119z"/><path class="t" d="M-150,37 -120,54 -150,71 -180,54z"/><path class="s" d="M-180,78 -150,95 -120,78"/>
+<path class="l" d="M-120,30 -90,47 -90,119 -120,102z"/><path class="r" d="M-90,47 -60,30 -60,102 -90,119z"/><path class="t" d="M-90,13 -60,30 -90,47 -120,30z"/><path class="s" d="M-120,78 -90,95 -60,78M-120,54 -90,71 -60,54"/>
+<path class="l" d="M-60,30 -30,47 -30,119 -60,102z"/><path class="r" d="M-30,47 0,30 0,102 -30,119z"/><path class="t" d="M-30,13 0,30 -30,47 -60,30z"/><path class="s" d="M-60,78 -30,95 0,78M-60,54 -30,71 0,54"/>
+<path class="l" d="M0,30 30,47 30,119 0,102z"/><path class="r" d="M30,47 60,30 60,102 30,119z"/><path class="t" d="M30,13 60,30 30,47 0,30z"/><path class="s" d="M0,78 30,95 60,78M0,54 30,71 60,54"/>
+<path class="l" d="M60,30 90,47 90,119 60,102z"/><path class="r" d="M90,47 120,30 120,102 90,119z"/><path class="t" d="M90,13 120,30 90,47 60,30z"/><path class="s" d="M60,78 90,95 120,78M60,54 90,71 120,54"/>
+<path class="l" d="M120,54 150,71 150,119 120,102z"/><path class="r" d="M150,71 180,54 180,102 150,119z"/><path class="t" d="M150,37 180,54 150,71 120,54z"/><path class="s" d="M120,78 150,95 180,78"/>
+<path class="l" d="M-210,95 -180,112 -180,136 -210,119z"/><path class="r" d="M-180,112 -150,95 -150,119 -180,136z"/><path class="t" d="M-180,78 -150,95 -180,112 -210,95z"/>
+<path class="l" d="M-150,47 -120,64 -120,136 -150,119z"/><path class="r" d="M-120,64 -90,47 -90,119 -120,136z"/><path class="t" d="M-120,30 -90,47 -120,64 -150,47z"/><path class="s" d="M-150,95 -120,112 -90,95M-150,71 -120,88 -90,71"/>
+<path class="l" d="M-90,23 -60,40 -60,136 -90,119z"/><path class="r" d="M-60,40 -30,23 -30,119 -60,136z"/><path class="t" d="M-60,6 -30,23 -60,40 -90,23z"/><path class="s" d="M-90,95 -60,112 -30,95M-90,71 -60,88 -30,71M-90,47 -60,64 -30,47"/>
+<g class="a lit lit-1"><path class="l" d="M-90,23 -60,40 -60,136 -90,119z"/><path class="r" d="M-60,40 -30,23 -30,119 -60,136z"/><path class="t" d="M-60,6 -30,23 -60,40 -90,23z"/></g>
+<path class="l" d="M-30,-1 0,16 0,136 -30,119z"/><path class="r" d="M0,16 30,-1 30,119 0,136z"/><path class="t" d="M0,-18 30,-1 0,16 -30,-1z"/><path class="s" d="M-30,95 0,112 30,95M-30,71 0,88 30,71M-30,47 0,64 30,47M-30,23 0,40 30,23"/>
+<g class="a lit lit-0"><path class="l" d="M-30,-1 0,16 0,136 -30,119z"/><path class="r" d="M0,16 30,-1 30,119 0,136z"/><path class="t" d="M0,-18 30,-1 0,16 -30,-1z"/></g>
+<path class="l" d="M30,23 60,40 60,136 30,119z"/><path class="r" d="M60,40 90,23 90,119 60,136z"/><path class="t" d="M60,6 90,23 60,40 30,23z"/><path class="s" d="M30,95 60,112 90,95M30,71 60,88 90,71M30,47 60,64 90,47"/>
+<g class="a lit lit-5"><path class="l" d="M30,23 60,40 60,136 30,119z"/><path class="r" d="M60,40 90,23 90,119 60,136z"/><path class="t" d="M60,6 90,23 60,40 30,23z"/></g>
+<path class="l" d="M90,47 120,64 120,136 90,119z"/><path class="r" d="M120,64 150,47 150,119 120,136z"/><path class="t" d="M120,30 150,47 120,64 90,47z"/><path class="s" d="M90,95 120,112 150,95M90,71 120,88 150,71"/>
+<path class="l" d="M150,95 180,112 180,136 150,119z"/><path class="r" d="M180,112 210,95 210,119 180,136z"/><path class="t" d="M180,78 210,95 180,112 150,95z"/>
+<path class="l" d="M-180,112 -150,129 -150,153 -180,136z"/><path class="r" d="M-150,129 -120,112 -120,136 -150,153z"/><path class="t" d="M-150,95 -120,112 -150,129 -180,112z"/>
+<path class="l" d="M-120,112 -90,129 -90,153 -120,136z"/><path class="r" d="M-90,129 -60,112 -60,136 -90,153z"/><path class="t" d="M-90,95 -60,112 -90,129 -120,112z"/>
+<path class="l" d="M-60,88 -30,105 -30,153 -60,136z"/><path class="r" d="M-30,105 0,88 0,136 -30,153z"/><path class="t" d="M-30,71 0,88 -30,105 -60,88z"/><path class="s" d="M-60,112 -30,129 0,112"/>
+<path class="l" d="M0,88 30,105 30,153 0,136z"/><path class="r" d="M30,105 60,88 60,136 30,153z"/><path class="t" d="M30,71 60,88 30,105 0,88z"/><path class="s" d="M0,112 30,129 60,112"/>
+<path class="l" d="M60,112 90,129 90,153 60,136z"/><path class="r" d="M90,129 120,112 120,136 90,153z"/><path class="t" d="M90,95 120,112 90,129 60,112z"/>
+<path class="l" d="M120,112 150,129 150,153 120,136z"/><path class="r" d="M150,129 180,112 180,136 150,153z"/><path class="t" d="M150,95 180,112 150,129 120,112z"/>
+<path class="l" d="M-150,105 -120,122 -120,170 -150,153z"/><path class="r" d="M-120,122 -90,105 -90,153 -120,170z"/><path class="t" d="M-120,88 -90,105 -120,122 -150,105z"/><path class="s" d="M-150,129 -120,146 -90,129"/>
+<path class="l" d="M-90,105 -60,122 -60,170 -90,153z"/><path class="r" d="M-60,122 -30,105 -30,153 -60,170z"/><path class="t" d="M-60,88 -30,105 -60,122 -90,105z"/><path class="s" d="M-90,129 -60,146 -30,129"/>
+<path class="l" d="M-30,81 0,98 0,170 -30,153z"/><path class="r" d="M0,98 30,81 30,153 0,170z"/><path class="t" d="M0,64 30,81 0,98 -30,81z"/><path class="s" d="M-30,129 0,146 30,129M-30,105 0,122 30,105"/>
+<path class="l" d="M30,81 60,98 60,170 30,153z"/><path class="r" d="M60,98 90,81 90,153 60,170z"/><path class="t" d="M60,64 90,81 60,98 30,81z"/><path class="s" d="M30,129 60,146 90,129M30,105 60,122 90,105"/>
+<path class="l" d="M90,105 120,122 120,170 90,153z"/><path class="r" d="M120,122 150,105 150,153 120,170z"/><path class="t" d="M120,88 150,105 120,122 90,105z"/><path class="s" d="M90,129 120,146 150,129"/>
+<path class="t" d="M-90,153 -60,170 -90,187 -120,170z"/>
+<path class="l" d="M-60,146 -30,163 -30,187 -60,170z"/><path class="r" d="M-30,163 0,146 0,170 -30,187z"/><path class="t" d="M-30,129 0,146 -30,163 -60,146z"/>
+<path class="l" d="M0,146 30,163 30,187 0,170z"/><path class="r" d="M30,163 60,146 60,170 30,187z"/><path class="t" d="M30,129 60,146 30,163 0,146z"/>
+<path class="l" d="M60,146 90,163 90,187 60,170z"/><path class="r" d="M90,163 120,146 120,170 90,187z"/><path class="t" d="M90,129 120,146 90,163 60,146z"/>
+<path class="l" d="M-90,163 -60,180 -60,204 -90,187z"/><path class="r" d="M-60,180 -30,163 -30,187 -60,204z"/><path class="t" d="M-60,146 -30,163 -60,180 -90,163z"/>
+<path class="t" d="M0,170 30,187 0,204 -30,187z"/>
+<path class="t" d="M60,170 90,187 60,204 30,187z"/>
+<path class="t" d="M-30,187 0,204 -30,221 -60,204z"/>
+<path class="l" d="M0,180 30,197 30,221 0,204z"/><path class="r" d="M30,197 60,180 60,204 30,221z"/><path class="t" d="M30,163 60,180 30,197 0,180z"/>
+<path class="t" d="M0,204 30,221 0,238 -30,221z"/>
+</svg>
+    </section>
+
+    <section class="wrap services" id="services">
+      <h2>What we do</h2>
+      <div class="rows">
+        <div class="row">
+          <h3>Development</h3>
+          <p>We design and write smart contracts, along with the software that connects to them. The code stays readable, tested and no more complicated than it needs to be.</p>
+        </div>
+        <div class="row">
+          <h3>Consulting</h3>
+          <p>We help teams choose an architecture, weigh the risks and plan for change, while decisions are still cheap to revisit.</p>
+        </div>
+        <div class="row">
+          <h3>Audit</h3>
+          <p>We read contracts line by line, look for what could go wrong and explain how to fix it.</p>
+        </div>
+        <div class="row">
+          <p>Mostly with</p>
+          <p class="tools">Solidity, Foundry, Rust and Python</p>
         </div>
       </div>
     </section>
 
-    <!-- Services Section -->
-    <section id="services" class="py-20 bg-gray-900">
-      <div class="container mx-auto px-6">
-        <h2 class="text-4xl md:text-5xl font-bold text-center text-white mb-12">
-          Our Services
-        </h2>
-        <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
-          <!-- Smart Contract Audits -->
-          <div
-            class="bg-gray-800 p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-shadow duration-300 border-t-4 border-blue-500">
-            <div class="flex items-center space-x-4 mb-4">
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-blue-400" fill="none" viewBox="0 0 24 24"
-                stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.083 12.083 0 003 12c0 2.83.67 5.56 1.96 8.08L12 22l7.04-1.92c1.29-2.52 1.96-5.25 1.96-8.08 0-1.89-.35-3.73-1.01-5.416z" />
-              </svg>
-              <h3 class="text-3xl font-semibold text-white">
-                Smart Contract Audits
-              </h3>
-            </div>
-            <p class="text-gray-400 leading-relaxed text-justify">
-              We provide comprehensive and rigorous security audits to identify vulnerabilities, logical errors, and
-              potential exploits in your smart contracts. Our detailed reports offer actionable recommendations to
-              secure your codebase and protect your users.
-            </p>
-          </div>
-
-          <!-- Blockchain Outsourcing -->
-          <div
-            class="bg-gray-800 p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-shadow duration-300 border-t-4 border-purple-500">
-            <div class="flex items-center space-x-4 mb-4">
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-purple-400" fill="none" viewBox="0 0 24 24"
-                stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-              </svg>
-              <h3 class="text-3xl font-semibold text-white">
-                Blockchain Outsourcing
-              </h3>
-            </div>
-            <p class="text-gray-400 leading-relaxed text-justify">
-              From concept to deployment, our team handles all aspects of your blockchain development. We build custom
-              smart contracts, dApps, and entire protocol deployments with a focus on efficiency, security, and
-              innovation.
-            </p>
-          </div>
-        </div>
-      </div>
+    <section class="wrap approach" id="approach">
+      <h2>How we work</h2>
+      <ol class="steps">
+        <li>
+<svg class="blocks step" viewBox="-92 -74 184 178" aria-hidden="true">
+<g class="g"><path class="l" d="M-30,-55 0,-38 0,34 -30,17z"/><path class="r" d="M0,-38 30,-55 30,17 0,34z"/><path class="t" d="M0,-72 30,-55 0,-38 -30,-55z"/></g>
+<g class="g"><path class="l" d="M-60,-14 -30,3 -30,51 -60,34z"/><path class="r" d="M-30,3 0,-14 0,34 -30,51z"/><path class="t" d="M-30,-31 0,-14 -30,3 -60,-14z"/></g>
+<g class="g"><path class="l" d="M0,-14 30,3 30,51 0,34z"/><path class="r" d="M30,3 60,-14 60,34 30,51z"/><path class="t" d="M30,-31 60,-14 30,3 0,-14z"/></g>
+<g class="g"><path class="l" d="M-90,3 -60,20 -60,68 -90,51z"/><path class="r" d="M-60,20 -30,3 -30,51 -60,68z"/><path class="t" d="M-60,-14 -30,3 -60,20 -90,3z"/></g>
+<g class="g"><path class="l" d="M-30,-21 0,-4 0,68 -30,51z"/><path class="r" d="M0,-4 30,-21 30,51 0,68z"/><path class="t" d="M0,-38 30,-21 0,-4 -30,-21z"/></g>
+<g class="g"><path class="l" d="M30,3 60,20 60,68 30,51z"/><path class="r" d="M60,20 90,3 90,51 60,68z"/><path class="t" d="M60,-14 90,3 60,20 30,3z"/></g>
+<g class="g"><path class="l" d="M-60,44 -30,61 -30,85 -60,68z"/><path class="r" d="M-30,61 0,44 0,68 -30,85z"/><path class="t" d="M-30,27 0,44 -30,61 -60,44z"/></g>
+<g class="g"><path class="l" d="M0,44 30,61 30,85 0,68z"/><path class="r" d="M30,61 60,44 60,68 30,85z"/><path class="t" d="M30,27 60,44 30,61 0,44z"/></g>
+<g class="g"><path class="l" d="M-30,61 0,78 0,102 -30,85z"/><path class="r" d="M0,78 30,61 30,85 0,102z"/><path class="t" d="M0,44 30,61 0,78 -30,61z"/></g>
+</svg>
+          <h3>Understand</h3>
+          <p>We start with what the system has to do, and what must never happen.</p>
+        </li>
+        <li>
+<svg class="blocks step" viewBox="-92 -74 184 178" aria-hidden="true">
+<path class="l" d="M-30,-55 0,-38 0,34 -30,17z"/><path class="r" d="M0,-38 30,-55 30,17 0,34z"/><path class="t" d="M0,-72 30,-55 0,-38 -30,-55z"/><path class="s" d="M-30,-7 0,10 30,-7M-30,-31 0,-14 30,-31"/>
+<path class="l" d="M-60,-14 -30,3 -30,51 -60,34z"/><path class="r" d="M-30,3 0,-14 0,34 -30,51z"/><path class="t" d="M-30,-31 0,-14 -30,3 -60,-14z"/><path class="s" d="M-60,10 -30,27 0,10"/>
+<path class="l" d="M0,-14 30,3 30,51 0,34z"/><path class="r" d="M30,3 60,-14 60,34 30,51z"/><path class="t" d="M30,-31 60,-14 30,3 0,-14z"/><path class="s" d="M0,10 30,27 60,10"/>
+<g class="g"><path class="l" d="M-90,3 -60,20 -60,68 -90,51z"/><path class="r" d="M-60,20 -30,3 -30,51 -60,68z"/><path class="t" d="M-60,-14 -30,3 -60,20 -90,3z"/></g>
+<g class="g"><path class="l" d="M-30,-21 0,-4 0,68 -30,51z"/><path class="r" d="M0,-4 30,-21 30,51 0,68z"/><path class="t" d="M0,-38 30,-21 0,-4 -30,-21z"/></g>
+<path class="l" d="M30,3 60,20 60,68 30,51z"/><path class="r" d="M60,20 90,3 90,51 60,68z"/><path class="t" d="M60,-14 90,3 60,20 30,3z"/><path class="s" d="M30,27 60,44 90,27"/>
+<g class="g"><path class="l" d="M-60,44 -30,61 -30,85 -60,68z"/><path class="r" d="M-30,61 0,44 0,68 -30,85z"/><path class="t" d="M-30,27 0,44 -30,61 -60,44z"/></g>
+<g class="g"><path class="l" d="M0,44 30,61 30,85 0,68z"/><path class="r" d="M30,61 60,44 60,68 30,85z"/><path class="t" d="M30,27 60,44 30,61 0,44z"/></g>
+<g class="g"><path class="l" d="M-30,61 0,78 0,102 -30,85z"/><path class="r" d="M0,78 30,61 30,85 0,102z"/><path class="t" d="M0,44 30,61 0,78 -30,61z"/></g>
+</svg>
+          <h3>Build or review</h3>
+          <p>We work in small steps that can be tested, and share progress as we go.</p>
+        </li>
+        <li>
+<svg class="blocks step" viewBox="-92 -74 184 178" aria-hidden="true">
+<path class="l" d="M-30,-55 0,-38 0,34 -30,17z"/><path class="r" d="M0,-38 30,-55 30,17 0,34z"/><path class="t" d="M0,-72 30,-55 0,-38 -30,-55z"/><path class="s" d="M-30,-7 0,10 30,-7M-30,-31 0,-14 30,-31"/>
+<path class="l" d="M-60,-14 -30,3 -30,51 -60,34z"/><path class="r" d="M-30,3 0,-14 0,34 -30,51z"/><path class="t" d="M-30,-31 0,-14 -30,3 -60,-14z"/><path class="s" d="M-60,10 -30,27 0,10"/>
+<path class="l" d="M0,-14 30,3 30,51 0,34z"/><path class="r" d="M30,3 60,-14 60,34 30,51z"/><path class="t" d="M30,-31 60,-14 30,3 0,-14z"/><path class="s" d="M0,10 30,27 60,10"/>
+<path class="l" d="M-90,3 -60,20 -60,68 -90,51z"/><path class="r" d="M-60,20 -30,3 -30,51 -60,68z"/><path class="t" d="M-60,-14 -30,3 -60,20 -90,3z"/><path class="s" d="M-90,27 -60,44 -30,27"/>
+<g class="a"><path class="l" d="M-30,-21 0,-4 0,68 -30,51z"/><path class="r" d="M0,-4 30,-21 30,51 0,68z"/><path class="t" d="M0,-38 30,-21 0,-4 -30,-21z"/></g>
+<path class="l" d="M30,3 60,20 60,68 30,51z"/><path class="r" d="M60,20 90,3 90,51 60,68z"/><path class="t" d="M60,-14 90,3 60,20 30,3z"/><path class="s" d="M30,27 60,44 90,27"/>
+<path class="l" d="M-60,44 -30,61 -30,85 -60,68z"/><path class="r" d="M-30,61 0,44 0,68 -30,85z"/><path class="t" d="M-30,27 0,44 -30,61 -60,44z"/>
+<path class="l" d="M0,44 30,61 30,85 0,68z"/><path class="r" d="M30,61 60,44 60,68 30,85z"/><path class="t" d="M30,27 60,44 30,61 0,44z"/>
+<path class="l" d="M-30,61 0,78 0,102 -30,85z"/><path class="r" d="M0,78 30,61 30,85 0,102z"/><path class="t" d="M0,44 30,61 0,78 -30,61z"/>
+</svg>
+          <h3>Hand over</h3>
+          <p>You receive clear code, tests and notes that your team can carry on with.</p>
+        </li>
+      </ol>
     </section>
-
-    <!-- About/Value Section -->
-    <section id="about" class="py-20 bg-gray-950">
-      <div class="container mx-auto px-6">
-        <h2 class="text-4xl md:text-5xl font-bold text-center text-white mb-12">
-          Uncompromising Quality
-        </h2>
-        <div class="max-w-3xl mx-auto text-center">
-          <p class="text-lg text-gray-400 leading-relaxed mb-6">
-            At Aphyla, we believe that security and innovation go hand-in-hand. Our team is composed of seasoned experts
-            with deep knowledge of the blockchain ecosystem. We work with both large-scale protocols and ambitious
-            startups, delivering a premium, bespoke service that is tailored to your unique needs. Our commitment to
-            excellence is not just a promise; it's the foundation of every solution we build.
-          </p>
-          <p class="text-lg text-gray-400 leading-relaxed">
-            We don't just solve problems; we prevent them. Choose Aphyla for a partnership that ensures the integrity
-            and success of your project.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact/Footer Section -->
-    <footer id="contact" class="py-20 bg-gray-900">
-      <div class="container mx-auto px-6 text-center">
-        <h2 class="text-4xl font-bold text-white mb-4">
-          Ready to Fortify Your Project?
-        </h2>
-        <p class="text-lg text-gray-400 mb-8">
-          Let's discuss how our expertise can secure your smart contracts and
-          accelerate your development.
-        </p>
-        <a href="mailto:aphyla@aphyla.com"
-          class="inline-block px-10 py-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold rounded-full shadow-lg hover:from-blue-600 hover:to-purple-700 transition-transform transform hover:scale-105 duration-300">
-          Send us an Email
-        </a>
-      </div>
-      <div class="mt-8 text-center text-gray-500">
-        <p>&copy; 2025 Aphyla. All Rights Reserved.</p>
-      </div>
-    </footer>
   </main>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <h2>Have something in mind?</h2>
+          <p class="lead">Our schedule is mostly full, but we read every message.</p>
+        </div>
+        <div class="links">
+          <a class="email" href="mailto:aphyla@aphyla.com">aphyla@aphyla.com</a>
+          <a href="https://github.com/Aphyla">GitHub</a>
+        </div>
+      </div>
+      <p class="legal">Aphyla Sàrl, c/o ExpertFid &amp; Audit SA, succursale de Nyon, Avenue Viollier 13, 1260 Nyon, Switzerland</p>
+    </div>
+  </footer>
 </body>
 
 </html>
